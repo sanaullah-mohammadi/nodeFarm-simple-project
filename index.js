@@ -60,11 +60,20 @@ const replaceTemplate = require('./module/replaceTemplate');
   );
   return output;
 }; */
-const tempOverview = fs.readFileSync(`${__dirname}/templates/template-overview.html`, 'utf-8');
+const tempOverview = fs.readFileSync(
+  `${__dirname}/templates/template-overview.html`,
+  'utf-8',
+);
 
-const tempCard = fs.readFileSync(`${__dirname}/templates/template-card.html`, 'utf-8');
+const tempCard = fs.readFileSync(
+  `${__dirname}/templates/template-card.html`,
+  'utf-8',
+);
 
-const tempProduct = fs.readFileSync(`${__dirname}/templates/template-product.html`, 'utf-8');
+const tempProduct = fs.readFileSync(
+  `${__dirname}/templates/template-product.html`,
+  'utf-8',
+);
 const data = fs.readFileSync(`${__dirname}/dev-data/data.json`, 'utf-8');
 const dataObj = JSON.parse(data);
 // const slug = dataObj.map((el) => slugify(el.productName, { lower: true }));
@@ -82,7 +91,9 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {
       'content-type': 'text/html',
     });
-    const cardHtml = dataObj.map((el) => replaceTemplate(tempCard, el)).join('');
+    const cardHtml = dataObj
+      .map((el) => replaceTemplate(tempCard, el))
+      .join('');
     const output = tempOverview.replace('{%PRODUCT_CARDS%}', cardHtml);
     res.end(output);
   } else if (pathname === '/product') {
@@ -113,7 +124,9 @@ const server = http.createServer((req, res) => {
 // Friendly error handling when the port/address is already in use
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
-    console.error('Error: Port 8000 is already in use. Free the port or change the port number.');
+    console.error(
+      'Error: Port 8000 is already in use. Free the port or change the port number.',
+    );
     process.exit(1);
   }
   console.error(err);
